@@ -66,6 +66,9 @@
   }
 }
 
+/* Angular's wrapper elements take no part in the layout, so the sticky header still sticks to the whole page. */
+app-root, app-home, app-privacy, app-not-found { display: contents; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {

@@ -8,5 +8,6 @@ export default defineConfig({
   timeout: 20_000,
   reporter: 'list',
   use: { baseURL: url, channel: 'chrome', trace: 'retain-on-failure' },
-  webServer: process.env.SITE_URL ? undefined : { command: 'node tests/serve.mjs . 4610', url },
+  // Builds first, so the checks never run against an old build.
+  webServer: process.env.SITE_URL ? undefined : { command: 'npm run build && npm run preview', url, timeout: 180_000 },
 });

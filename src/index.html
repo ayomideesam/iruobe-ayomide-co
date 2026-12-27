@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- tools/finish-build.mjs adds the Content-Security-Policy here, one per page. -->
+  <!-- No base tag on purpose: the policy forbids it, and it would send #links to another address when the URL has a query. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Iruobe Ayomide Co.</title>
+  <meta name="theme-color" content="#F5EFE4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1714" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/iruobe-ayomide-co/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Every script here is for the home page. The build removes them all from the privacy and 404 pages. -->
+  <script>(function (r) {
+    r.classList.add('js');
+    function show() { r.classList.remove('js'); }
+    // If app.js never runs, show the content instead of leaving it hidden.
+    addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') show(); }, true);
+    setTimeout(function () { if (!r.classList.contains('js-ready')) show(); }, 4000);
+  })(document.documentElement);</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Iruobe Ayomide Co.",
+    "url": "https://ayomideesam.github.io/iruobe-ayomide-co/",
+    "logo": "https://ayomideesam.github.io/iruobe-ayomide-co/favicon.svg",
+    "email": "iruobeakhigbe@gmail.com",
+    "telephone": "+2347038772342",
+    "foundingDate": "2026",
+    "founder": { "@type": "Person", "name": "Iruobe Akhigbe Ayomide" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
+    "description": "Independent online retailer preparing to sell new, brand-name consumer goods to US shoppers through Amazon's fulfilment network."
+  }
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+  <script src="/iruobe-ayomide-co/assets/app.js" defer></script>
+</body>
+</html>

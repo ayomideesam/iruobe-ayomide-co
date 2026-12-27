@@ -1,0 +1,23 @@
+<div class="wrap nav__inner">
+  <a class="brand" href="#top" aria-label="Iruobe Ayomide Co. home">
+    <span class="seal" aria-hidden="true">IA</span>
+    <span class="brand__text">
+      <span class="brand__name">Iruobe Ayomide Co.</span>
+      <span class="brand__tag">Wholesale &amp; Retail</span>
+    </span>
+  </a>
+  <nav class="nav__links" id="site-menu" aria-label="Main" (click)="closeOnLink($event)">
+    <a href="#about">About</a>
+    <a href="#process">How we work</a>
+    <a href="#categories">Categories</a>
+    <a href="#suppliers">Suppliers</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav__menu-only" href="#contact">Contact</a>
+  </nav>
+  <div class="nav__actions">
+    <a class="btn btn--small btn--ink nav__contact" href="#contact">Contact</a>
+    <button #menuButton class="menu-btn" type="button" aria-controls="site-menu" [attr.aria-expanded]="open()" [attr.aria-label]="open() ? 'Close menu' : 'Open menu'" (click)="open.set(!open())">
+      <span></span><span></span>
+    </button>
+  </div>
+</div>
