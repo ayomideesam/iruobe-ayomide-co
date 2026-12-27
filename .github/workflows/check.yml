@@ -1,0 +1,51 @@
+name: Check and publish site
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+# Releases of main run one at a time and in order. A pull request only needs its newest run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  # A branch rule can require this job by name, so do not rename it.
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # Blocks a merge, but not a release: a newly published advisory must not stop a rollback.
+      - run: npm audit --audit-level=high
+        if: github.event_name == 'pull_request'
+      - run: npm run build
+      - run: npm run test:unit
+      # Uses the Chrome that is already on the runner. Web3Forms is intercepted, so nothing is sent.
+      - run: npm test
+      # The folder that was just tested is the one that goes live. It is not built again.
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist/iruobe-ayomide-co/browser
+  deploy:
+    needs: browser-tests
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write # proves to Pages that this workflow made the build; no stored key
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -9,9 +9,11 @@
   --line: rgba(27, 36, 32, 0.12);
   --forest: #173F35;
   --forest-2: #0F2D26;
-  --clay: #C4572F;
+  --clay: #B54C27;
+  --clay-text: #A3431F; /* small text: 4.5:1 on every light surface */
   --clay-ink: #FFF8F2;
   --brass: #B8893E;
+  --brass-text: #7A5820; /* small text: 4.5:1 on every light surface */
 
   --kraft-1: #D9B98A;
   --kraft-2: #C9A270;
@@ -43,8 +45,10 @@
     --forest: #1A4438;
     --forest-2: #10302A;
     --clay: #E07A52;
+    --clay-text: #E07A52;
     --clay-ink: #1A0F0A;
     --brass: #D4A65A;
+    --brass-text: #D4A65A;
 
     --kraft-1: #C7A475;
     --kraft-2: #B08A5A;
@@ -61,6 +65,9 @@
     color-scheme: dark;
   }
 }
+
+/* Angular's wrapper elements take no part in the layout, so the sticky header still sticks to the whole page. */
+app-root, app-home, app-privacy, app-not-found { display: contents; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -108,7 +115,7 @@ em { font-style: italic; }
 .btn--ghost { border-color: var(--line); background: transparent; }
 .btn--ghost:hover { border-color: var(--ink); }
 .btn--ink { background: var(--ink); color: var(--paper); }
-.btn--small { min-height: 40px; padding: 0 18px; font-size: 14px; }
+.btn--small { min-height: 44px; padding: 0 18px; font-size: 14px; }
 
 /* ---------- Nav ---------- */
 .nav {
@@ -157,11 +164,11 @@ em { font-style: italic; }
     padding: 0; background: none; border: 0; box-shadow: none; max-height: none; overflow: visible;
   }
   .nav__links a {
-    position: relative; padding: 0; border: 0;
+    position: relative; padding: 10px 0; border: 0;
     font: 400 15px/1.6 var(--sans); color: var(--ink-soft);
   }
   .nav__links a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+    content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px;
     background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
   }
   .nav__links a:hover { color: var(--ink); }
@@ -170,7 +177,7 @@ em { font-style: italic; }
   .menu-btn { display: none; }
 }
 
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand { display: flex; align-items: center; min-height: 44px; gap: 12px; text-decoration: none; min-width: 0; }
 .seal {
   flex: none; display: grid; place-items: center;
   width: 42px; height: 42px; border-radius: 50%;
@@ -308,7 +315,7 @@ em { font-style: italic; }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
-  font-size: 12.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass);
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-text);
 }
 .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
 .eyebrow--light { color: #E2BE7C; }
@@ -332,7 +339,7 @@ em { font-style: italic; }
   transition: transform .35s ease, border-color .35s ease;
 }
 .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--brass) 50%, var(--line)); }
-.card__num { font: italic 400 44px/1 var(--serif); color: var(--brass); opacity: .9; }
+.card__num { font: italic 400 44px/1 var(--serif); color: var(--brass-text); }
 .card h3 { margin-top: 26px; font: 500 24px/1.2 var(--serif); letter-spacing: -0.01em; }
 .card p { margin-top: 12px; color: var(--ink-soft); font-size: 16px; }
 
@@ -425,7 +432,7 @@ em { font-style: italic; }
   display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
   border: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--ink-soft); white-space: nowrap;
 }
-.pill--live { color: var(--clay); border-color: color-mix(in srgb, var(--clay) 40%, transparent); }
+.pill--live { color: var(--clay-text); border-color: color-mix(in srgb, var(--clay) 40%, transparent); }
 .pill--live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
 /* Contact */
@@ -453,7 +460,7 @@ em { font-style: italic; }
 .facts div { display: grid; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .facts div:last-child { border-bottom: 0; }
 @media (min-width: 480px) { .facts div { grid-template-columns: 9.5em 1fr; gap: 16px; align-items: baseline; } }
-.facts dt { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+.facts dt { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass-text); }
 .facts dd { margin: 0; font: 400 18px/1.35 var(--serif); }
 
 /* Enquiry form */
@@ -469,7 +476,7 @@ em { font-style: italic; }
 .field { display: grid; gap: 8px; min-width: 0; }
 .field--full { grid-column: 1 / -1; }
 .field label { font-size: 14px; font-weight: 600; }
-.field label span { color: var(--clay); }
+.field label span { color: var(--clay-text); }
 .field input, .field select, .field textarea {
   width: 100%; min-height: 48px; padding: 12px 14px;
   border-radius: 12px; border: 1px solid var(--line); background: var(--paper);
@@ -487,7 +494,7 @@ em { font-style: italic; }
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brass); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 25%, transparent); }
 }
 .field.is-invalid input, .field.is-invalid select { border-color: var(--clay); }
-.field__error { font-size: 13px; color: var(--clay); }
+.field__error { font-size: 13px; color: var(--clay-text); }
 .select { position: relative; }
 .select::after {
   content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
@@ -587,8 +594,8 @@ em { font-style: italic; }
 .footer__inner { display: grid; gap: 22px; }
 @media (min-width: 860px) { .footer__inner { grid-template-columns: 1fr auto; align-items: center; } }
 .footer__brand { display: flex; align-items: center; gap: 14px; }
-.footer__links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-.footer__links a { text-decoration: none; color: var(--ink); }
+.footer__links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.footer__links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink); }
 .footer__links a:hover { color: var(--clay); }
 .footer__legal { font-size: 12.5px; max-width: 46em; grid-column: 1 / -1; }
 
@@ -620,7 +627,7 @@ em { font-style: italic; }
 
 /* ---------- Reveal ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-revealed] { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

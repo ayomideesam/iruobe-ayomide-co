@@ -1,0 +1,35 @@
+{
+  "name": "iruobe-ayomide-co",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build && node tools/finish-build.mjs",
+    "preview": "node tests/serve.mjs dist/iruobe-ayomide-co/browser 4610",
+    "test": "playwright test",
+    "test:unit": "ng test --no-watch"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/platform-server": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@angular/ssr": "22.3.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.8.0"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "jsdom": "^30.1.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0"
+  }
+}
