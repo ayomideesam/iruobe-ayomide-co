@@ -13,7 +13,7 @@ Every change to `main` runs `.github/workflows/check.yml`: build, test, then pub
 This needs Settings → Pages → Source set to "GitHub Actions". With "Deploy from a branch", GitHub publishes the source files in `main` without waiting for the tests.
 
 - Release: open a pull request and merge it when `browser-tests` is green. Then check that the `deploy` job on `main` is green too.
-- Test locally (needs Node and Chrome): `npm ci`, `npm run build`, then `npm test`. No real enquiry is sent.
+- Test locally (needs Node and Chrome): `npm ci`, `npm run build`, `npm run test:unit`, then `npm test`. No real enquiry is sent.
 - Test the live site after a release: `SITE_URL=https://ayomideesam.github.io/iruobe-ayomide-co/ npm test`
 - Roll back: `git revert -m 1 <merge commit>`, then push. For a squash merge, leave out `-m 1`. The older version is built, tested and published the same way. Pages and browsers can take about 10 minutes to show the change.
 - Roll back the move to Angular itself: revert it as above, then set Source back to "Deploy from a branch", `main`, `/ (root)`. The version before Angular has no `deploy` job, so the revert alone changes nothing on the live site.

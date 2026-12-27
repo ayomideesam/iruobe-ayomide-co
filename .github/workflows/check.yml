@@ -27,6 +27,7 @@ jobs:
       - run: npm audit --audit-level=high
         if: github.event_name == 'pull_request'
       - run: npm run build
+      - run: npm run test:unit
       # Uses the Chrome that is already on the runner. Web3Forms is intercepted, so nothing is sent.
       - run: npm test
       # The folder that was just tested is the one that goes live. It is not built again.
