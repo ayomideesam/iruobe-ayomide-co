@@ -125,6 +125,15 @@ test('the privacy notice says that Web3Forms keeps a copy', async ({ page }) => 
   await expect(page.getByText("doesn't store form submissions")).toHaveCount(0);
 });
 
+// Until the store opens there is no stock. Change this test on launch day, together with the wording.
+test('the page does not claim stock or sales before launch', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByText('launching soon').first()).toBeVisible();
+  for (const claim of ['inventory is stored', 'Invoice on file', 'Stored in Amazon', 'Selling to customers', 'We sell to customers']) {
+    await expect(page.getByText(claim)).toHaveCount(0);
+  }
+});
+
 test('the phone menu opens, closes with Escape and returns focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('./');
