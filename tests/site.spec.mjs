@@ -150,6 +150,7 @@ test('the page does not claim stock or sales before launch', async ({ page }) =>
   for (const claim of ['inventory is stored', 'Invoice on file', 'Stored in Amazon', 'Selling to customers', 'We sell to customers']) {
     await expect(page.getByText(claim)).toHaveCount(0);
   }
+  await expect(page.locator('.promises li')).toHaveText(['New, sealed products only', 'An invoice for every unit', 'Planned via Amazon fulfilment']);
 });
 
 test('the phone menu opens, closes with Escape and returns focus', async ({ page }) => {
