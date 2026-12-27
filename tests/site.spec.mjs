@@ -119,6 +119,22 @@ test('content still appears when app.js cannot load', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Tell us about your brand.' }).locator('..')).toHaveCSS('opacity', '1');
 });
 
+for (const width of [390, 1440]) {
+  test(`every section stays visible after Angular starts, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./');
+    await expect(page.locator('form[novalidate]')).toBeAttached(); // set once Angular is running
+    // Read down to the bottom as a visitor would, then nothing may still be hidden.
+    await expect(async () => {
+      await page.mouse.wheel(0, 450);
+      expect(await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2)).toBe(true);
+    }).toPass({ intervals: [120], timeout: 12_000 });
+    const hidden = () => page.locator('[data-reveal]').evaluateAll((all) => all.filter((el) => getComputedStyle(el).opacity !== '1').length);
+    await expect.poll(hidden).toBe(0);
+    expect(await page.locator('[data-reveal]').count()).toBeGreaterThan(5);
+  });
+}
+
 test('the privacy notice says that Web3Forms keeps a copy', async ({ page }) => {
   await page.goto('privacy.html');
   await expect(page.getByText('Web3Forms also stores a copy')).toBeVisible();
