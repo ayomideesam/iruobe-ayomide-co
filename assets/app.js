@@ -25,6 +25,7 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
   }
+  document.documentElement.classList.add('js-ready'); // tells the inline script in index.html that reveals are running
 
   /* ---------- Sticky nav + mobile menu ---------- */
   var nav = document.querySelector('.nav');
@@ -74,6 +75,8 @@
   /* ---------- Supplier enquiry form ---------- */
   var form = document.querySelector('.form');
   if (form) {
+    form.noValidate = true; // our own messages replace the browser's once this script runs
+    var SEND_TIMEOUT_MS = 15000;
     var sendBtn = form.querySelector('.form__send');
     var sendLabel = form.querySelector('.form__send-label');
     var waBtn = form.querySelector('.form__wa');
@@ -120,8 +123,9 @@
     function validate() {
       var firstInvalid = null;
       form.querySelectorAll('[required]').forEach(function (f) {
-        if (!f.checkValidity()) {
-          var msg = f.validity.valueMissing ? 'Please fill this in.' : (f.type === 'email' ? 'Please enter a valid email address.' : 'Please check this field.');
+        var blank = !f.value.trim();
+        if (blank || !f.checkValidity()) {
+          var msg = blank ? 'Please fill this in.' : (f.type === 'email' ? 'Please enter a valid email address.' : 'Please check this field.');
           showError(f, msg);
           if (!firstInvalid) firstInvalid = f;
         } else {
@@ -176,17 +180,21 @@
       };
       FIELDS.forEach(function (p) { if (v[p[0]]) payload[p[1]] = v[p[0]]; });
 
+      var abort = new AbortController();
+      var timer = setTimeout(function () { abort.abort(); }, SEND_TIMEOUT_MS);
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
+        signal: abort.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload)
       })
-        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (json) { return { ok: res.ok && json.success !== false }; }); })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (json) { return { ok: res.ok && json.success === true }; }); })
         .then(function (r) {
           if (r.ok) { form.reset(); showStatus('ok'); } else { showStatus('error'); }
         })
-        .catch(function () { showStatus('error'); })
-        .then(function () { setSending(false); });
+        // After a timeout the enquiry may or may not have arrived, so don't claim either.
+        .catch(function () { showStatus(abort.signal.aborted ? 'unsure' : 'error'); })
+        .then(function () { clearTimeout(timer); setSending(false); });
     });
 
     if (waBtn) {

@@ -1,0 +1,4 @@
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';
+const root=path.resolve(process.argv[2]),port=+process.argv[3];const T={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.xml':'application/xml','.txt':'text/plain','.woff2':'font/woff2','.png':'image/png'};
+// Local copy of how GitHub Pages serves this site: same sub-path, same 404 page.
+http.createServer((q,r)=>{let p=new URL(q.url,'http://x').pathname.replace(/^\/iruobe-ayomide-co/,'');if(p===''||p.endsWith('/'))p+='index.html';const f=path.join(root,path.normalize(p));if(f.startsWith(root)&&fs.existsSync(f)&&fs.statSync(f).isFile()){r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f))}else{r.writeHead(404,{'content-type':'text/html'});r.end(fs.readFileSync(path.join(root,'404.html')))}}).listen(port,'127.0.0.1');

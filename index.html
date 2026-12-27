@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-h1u/GmfTwZJbSW4YqgeHMQsjfDUkt1BURBnneZGTl6A='; connect-src https://api.web3forms.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action https://api.web3forms.com">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Iruobe Ayomide Co. · Wholesale &amp; Retail</title>
   <meta name="description" content="Iruobe Ayomide Co. is an independent online retailer selling new, brand-name consumer goods to shoppers in the United States through Amazon's fulfilment network. Brands and distributors: become a supplier.">
@@ -17,7 +18,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>(function (r) {
+    r.classList.add('js');
+    function show() { r.classList.remove('js'); }
+    // If app.js never runs, show the content instead of leaving it hidden.
+    addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') show(); }, true);
+    setTimeout(function () { if (!r.classList.contains('js-ready')) show(); }, 4000);
+  })(document.documentElement);</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -319,7 +326,11 @@
           </header>
 
           <!-- Paste the Web3Forms access key into data-access-key to deliver enquiries straight to Gmail. -->
-          <form class="form" data-reveal novalidate data-access-key="443c4470-62f8-46ff-90a2-31b399801e50">
+          <!-- action/method and the hidden fields make the form work, privately, even if app.js has not loaded. -->
+          <form class="form" data-reveal action="https://api.web3forms.com/submit" method="post" data-access-key="443c4470-62f8-46ff-90a2-31b399801e50">
+            <input type="hidden" name="access_key" value="443c4470-62f8-46ff-90a2-31b399801e50">
+            <input type="hidden" name="subject" value="Supplier enquiry from the website">
+            <input type="hidden" name="from_name" value="Iruobe Ayomide Co. website">
             <div class="field">
               <label for="f-company">Company or brand <span aria-hidden="true">*</span></label>
               <input id="f-company" name="company" type="text" autocomplete="organization" required>
@@ -373,7 +384,7 @@
                 Send on WhatsApp
               </button>
             </div>
-            <p class="form__privacy field--full">We only use these details to reply to you. See our <a href="privacy.html">privacy notice</a>.</p>
+            <p class="form__privacy field--full">We use these details to reply to you. They reach us through Web3Forms, which also stores a copy. See our <a href="privacy.html">privacy notice</a>.</p>
 
             <div class="form__status form__status--ok field--full" data-status="ok" role="status" aria-live="polite" tabindex="-1" hidden>
               <p><strong>Thank you, your enquiry has been sent.</strong> We'll get back to you within two business days.</p>
@@ -382,6 +393,10 @@
               <p><strong>Your email app should now be open with your enquiry.</strong> If nothing happened, email us at
                 <a href="mailto:iruobeakhigbe@gmail.com">iruobeakhigbe<wbr>@gmail.com</a> or use WhatsApp.</p>
               <button class="btn btn--small btn--ghost" type="button" data-copy="iruobeakhigbe@gmail.com">Copy email address</button>
+            </div>
+            <div class="form__status form__status--error field--full" data-status="unsure" role="alert" tabindex="-1" hidden>
+              <p><strong>We couldn't confirm that your enquiry arrived.</strong> The connection timed out. Your details are still in the form. To be sure, send it on WhatsApp or email
+                <a href="mailto:iruobeakhigbe@gmail.com">iruobeakhigbe<wbr>@gmail.com</a>.</p>
             </div>
             <div class="form__status form__status--error field--full" data-status="error" role="alert" tabindex="-1" hidden>
               <p><strong>Sorry, your enquiry couldn't be sent.</strong> Please try again, send it on WhatsApp, or email
@@ -470,10 +485,12 @@
     </div>
   </footer>
 
+  <aside aria-label="Quick contact">
   <a class="wa-float" href="https://wa.me/2347038772342" data-wa="Hello Iruobe Ayomide Co., I'm contacting you from your website." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="wa-ring" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path class="wa-phone" d="M9.2 8.2c.3-.5.8-.5 1-.1l.8 1.6c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.4.2.4.7-.1 1-.6.5-1.4.8-2.2.6-2.4-.6-4.3-2.5-4.9-4.9-.2-.8.1-1.6.7-2.1Z"/></svg>
     <span class="wa-float__label">Chat on WhatsApp</span>
   </a>
+  </aside>
 
   <script src="assets/app.js" defer></script>
 </body>
