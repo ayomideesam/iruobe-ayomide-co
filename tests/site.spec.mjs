@@ -123,6 +123,8 @@ test('the privacy notice says that Web3Forms keeps a copy', async ({ page }) => 
   await page.goto('privacy.html');
   await expect(page.getByText('Web3Forms also stores a copy')).toBeVisible();
   await expect(page.getByText("doesn't store form submissions")).toHaveCount(0);
+  // Must match the retention setting in the Web3Forms dashboard (set to 7 days on 2026-12-27).
+  await expect(page.getByText('expire after 7 days')).toBeVisible();
 });
 
 // Until the store opens there is no stock. Change this test on launch day, together with the wording.
